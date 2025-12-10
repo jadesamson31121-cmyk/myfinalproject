@@ -1,0 +1,265 @@
+/* ===============================
+   IMPORT MODERN FONT
+=============================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* ===============================
+   GLOBAL THEME
+=============================== */
+:root {
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --bg: #f0f2f5;
+    --text: #1f2937;
+    --glass: rgba(255, 255, 255, 0.6);
+    --shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+
+    /* ======= NEW BACKGROUND IMAGE ======= */
+    background: url('../images/UC_background.jpg') no-repeat center center fixed;
+    background-size: cover;
+
+    /* Slight dark overlay to improve readability */
+    position: relative;
+    color: var(--text);
+}
+
+body::before {
+    /* Dark overlay for clarity (optional but recommended) */
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.712); /* Soft white haze for glassmorphic theme */
+    backdrop-filter: blur(3px);
+    z-index: -1;
+}
+
+/* ===============================
+   HEADER & NAV
+=============================== */
+header {
+    background: var(--primary);
+    padding: 30px 15px;
+    text-align: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ===============================
+   HEADER WITH LOGO
+=============================== */
+header {
+    background: var(--primary);
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: white;
+    box-sizing: border-box;
+}
+
+header img {
+    height: 7%;
+    width: 7%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: white;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ===============================
+   CONTAINER
+=============================== */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* ===============================
+   HOMEPAGE BANNER
+=============================== */
+.banner {
+    height: 260px;
+    background: linear-gradient(120deg, #3b82f6, #1e40af);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2.3rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    animation: fadeIn 1s ease;
+}
+
+/* ===============================
+   EVENT CARDS (Glass Effect)
+=============================== */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.event-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   BUTTONS (Modern)
+=============================== */
+button, .resource-btn {
+    cursor: pointer;
+    background: var(--primary);
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    color: white;
+    font-size: 1rem;
+    border-radius: 10px;
+    transition: 0.25s ease;
+    box-shadow: var(--shadow);
+}
+
+button:hover, .resource-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.resource-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ===============================
+   FEEDBACK FORM
+=============================== */
+form {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    max-width: 600px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    background: white;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+}
+
+/* ===============================
+   ANIMATIONS
+=============================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 600px) {
+    header {
+        font-size: 1.6rem;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .banner {
+        height: 200px;
+        font-size: 1.6rem;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header img {
+        height: 70px;
+        width: 70px;
+    }
+}
+/* 
+@media (max-width: 600px) {
+    
+} */

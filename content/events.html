@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Connect - Events</title>
+    <link rel="icon" type="image/png" href="../images/images.jpg">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script defer src="../js/script.js"></script>
+</head>
+<body>
+
+<header>
+    <img src="../images/University_of_Cebu_Logo.png" alt="School Logo">
+    <h1>Campus Events</h1>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="resources.html">Resources</a>
+    <a href="feedback.html">Feedback</a>
+</nav>
+
+<div class="container">
+
+    <h2>Filter Events</h2>
+    <button onclick="filterEvents('all')">All</button>
+    <button onclick="filterEvents('sports')">Sports</button>
+    <button onclick="filterEvents('academic')">Academic</button>
+
+    <h2>Upcoming Events</h2>
+
+    <section class="events-grid">
+
+        <article class="event-card" data-category="sports">
+            <h3>Basketball Tournament</h3>
+            <p>March 5, 2025</p>
+        </article>
+
+        <article class="event-card" data-category="academic">
+            <h3>Science Fair</h3>
+            <p>April 10, 2025</p>
+        </article>
+
+        <article class="event-card" data-category="sports">
+            <h3>Marathon Run</h3>
+            <p>May 20, 2025</p>
+        </article>
+
+        <article class="event-card" data-category="academic">
+            <h3>Guest Lecture: AI & Future Tech</h3>
+            <p>June 1, 2025</p>
+        </article>
+
+    </section>
+
+</div>
+
+</body>
+</html>
